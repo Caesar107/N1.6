@@ -1,0 +1,275 @@
+gr00t_n16) ssd@ssd:~/zml/16/Isaac-GR00T$ python /home/ssd/zml/16/Isaac-GR00T/check_data.py
+================================================================================
+GR00T 数据检查工具
+================================================================================
+数据集: /home/ssd/zml/16/Isaac-GR00T/data_spatial_converted
+Embodiment: LIBERO_PANDA
+================================================================================
+================================================================================
+1. 检查数据集结构和完整性
+================================================================================
+
+数据集路径: /home/ssd/zml/16/Isaac-GR00T/data_spatial_converted
+  - meta目录存在: True
+  - data目录存在: True
+  - videos目录存在: True
+
+元数据文件检查:
+  - info.json: ✓ 存在
+  - episodes.jsonl: ✓ 存在
+  - tasks.jsonl: ✓ 存在
+  - modality.json: ✓ 存在
+  - stats.json: ✓ 存在
+
+数据集信息:
+  - 代码版本: v2.0
+  - 机器人类型: franka
+  - 总episode数: 500
+  - 总帧数: 62250
+  - 总任务数: 10
+  - FPS: 10.0
+  - Chunk数: 5
+
+特征信息:
+  - observation.images.agentview: dtype=video, shape=[128, 128, 3]
+  - observation.images.wrist: dtype=video, shape=[128, 128, 3]
+  - observation.state: dtype=float64, shape=[9]
+  - action: dtype=float64, shape=[7]
+  - timestamp: dtype=float64, shape=N/A
+  - task_index: dtype=int64, shape=N/A
+  - annotation.human.action.task_description: dtype=int64, shape=N/A
+  - annotation.human.validity: dtype=int64, shape=N/A
+  - episode_index: dtype=int64, shape=N/A
+  - index: dtype=int64, shape=N/A
+  - next.reward: dtype=uint8, shape=N/A
+  - next.done: dtype=uint8, shape=N/A
+  - vlm_hidden_state_index: dtype=int64, shape=N/A
+
+模态配置 (modality.json):
+  [state]:
+    - x: {'start': 0, 'end': 1}
+    - y: {'start': 1, 'end': 2}
+    - z: {'start': 2, 'end': 3}
+    - roll: {'start': 3, 'end': 4}
+    - pitch: {'start': 4, 'end': 5}
+    - yaw: {'start': 5, 'end': 6}
+    - gripper: {'start': 6, 'end': 8}
+  [action]:
+    - x: {'start': 0, 'end': 1}
+    - y: {'start': 1, 'end': 2}
+    - z: {'start': 2, 'end': 3}
+    - roll: {'start': 3, 'end': 4}
+    - pitch: {'start': 4, 'end': 5}
+    - yaw: {'start': 5, 'end': 6}
+    - gripper: {'start': 6, 'end': 7}
+  [video]:
+    - image: {'original_key': 'observation.images.agentview'}
+    - wrist_image: {'original_key': 'observation.images.wrist'}
+  [annotation]:
+    - human.action.task_description: {'original_key': 'annotation.human.action.task_description'}
+
+================================================================================
+2. 加载数据并检查模型输入
+================================================================================
+
+使用的embodiment tag: LIBERO_PANDA
+
+模态配置:
+  [video]:
+    - delta_indices: [0]
+    - modality_keys: ['image', 'wrist_image']
+  [state]:
+    - delta_indices: [0]
+    - modality_keys: ['x', 'y', 'z', 'roll', 'pitch', 'yaw', 'gripper']
+  [action]:
+    - delta_indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    - modality_keys: ['x', 'y', 'z', 'roll', 'pitch', 'yaw', 'gripper']
+  [language]:
+    - delta_indices: [0]
+    - modality_keys: ['annotation.human.action.task_description']
+
+加载数据集...
+  - 总episode数: 500
+  - Episode长度列表 (前5个): [98, 84, 90, 97, 105]
+
+加载第一个episode...
+  - Episode DataFrame shape: (98, 17)
+  - 列名: ['language.annotation.human.action.task_description', 'state.x', 'state.y', 'state.z', 'state.roll', 'state.pitch', 'state.yaw', 'state.gripper', 'action.x', 'action.y', 'action.z', 'action.roll', 'action.pitch', 'action.yaw', 'action.gripper', 'video.image', 'video.wrist_image']
+
+================================================================================
+3. 输入到VLM的内容 (图像和语言)
+================================================================================
+
+[图像输入 - 输入到VLM的视觉编码器]
+----------------------------------------
+
+视图: image
+  Index 0: shape=(128, 128, 3), dtype=uint8
+           min=0.0000, max=241.0000, mean=117.2545
+
+视图: wrist_image
+  Index 0: shape=(128, 128, 3), dtype=uint8
+           min=0.0000, max=246.0000, mean=121.9396
+
+[语言输入 - 输入到VLM的文本编码器]
+----------------------------------------
+Step 0 文本: "pick up the black bowl between the plate and the ramekin and place it on the plate"
+Step 1 文本: "pick up the black bowl between the plate and the ramekin and place it on the plate"
+
+================================================================================
+4. 输入到Action Head的内容 (本体状态 Proprioceptive State)
+================================================================================
+
+[本体状态 - 输入到action head的state encoder]
+----------------------------------------
+
+Step 0 状态:
+  x:
+    shape: (1, 1)
+    dtype: float32
+    values: [-0.21290562]
+  y:
+    shape: (1, 1)
+    dtype: float32
+    values: [-0.00209141]
+  z:
+    shape: (1, 1)
+    dtype: float32
+    values: [1.1760006]
+  roll:
+    shape: (1, 1)
+    dtype: float32
+    values: [-0.00741452]
+  pitch:
+    shape: (1, 1)
+    dtype: float32
+    values: [-0.06143231]
+  yaw:
+    shape: (1, 1)
+    dtype: float32
+    values: [0.00628211]
+  gripper:
+    shape: (1, 2)
+    dtype: float32
+    values: [ 0.036221   -0.03623695]
+
+  总状态维度: 8
+
+Step 1 状态:
+  x:
+    values: [-0.21249089]
+  y:
+    values: [-0.00209874]
+  z:
+    values: [1.1768705]
+  roll:
+    values: [-0.00750149]
+  pitch:
+    values: [-0.06606098]
+  yaw:
+    values: [0.00641357]
+  gripper:
+    values: [ 0.03744233 -0.03745731]
+
+[动作数据 - action head的目标输出]
+----------------------------------------
+
+Step 0 动作:
+  x:
+    shape: (16, 1) (horizon x dim)
+    dtype: float32
+    前2步值:
+[[0.06428572]
+ [0.07767857]]
+  y:
+    shape: (16, 1) (horizon x dim)
+    dtype: float32
+    前2步值:
+[[0.]
+ [0.]]
+  z:
+    shape: (16, 1) (horizon x dim)
+    dtype: float32
+    前2步值:
+[[0.08303571]
+ [0.10982143]]
+  roll:
+    shape: (16, 1) (horizon x dim)
+    dtype: float32
+    前2步值:
+[[0.]
+ [0.]]
+  pitch:
+    shape: (16, 1) (horizon x dim)
+    dtype: float32
+    前2步值:
+[[0.05892857]
+ [0.04714286]]
+  yaw:
+    shape: (16, 1) (horizon x dim)
+    dtype: float32
+    前2步值:
+[[-0.]
+ [-0.]]
+  gripper:
+    shape: (16, 1) (horizon x dim)
+    dtype: float32
+    前2步值:
+[[-1.]
+ [-1.]]
+
+  动作维度: 7
+  动作horizon: 16
+
+================================================================================
+5. 详细数值检查 (前2个step)
+================================================================================
+
+--- Step 0 ---
+状态向量 (维度 8):
+  [-0.21290562 -0.00209141  1.1760006  -0.00741452 -0.06143231  0.00628211
+  0.036221   -0.03623695]
+
+动作向量 - 第一个时间步 (维度 7):
+  [ 0.06428572  0.          0.08303571  0.          0.05892857 -0.
+ -1.        ]
+
+--- Step 1 ---
+状态向量 (维度 8):
+  [-0.21249089 -0.00209874  1.1768705  -0.00750149 -0.06606098  0.00641357
+  0.03744233 -0.03745731]
+
+动作向量 - 第一个时间步 (维度 7):
+  [ 0.07767857  0.          0.10982143  0.          0.04714286 -0.
+ -1.        ]
+
+================================================================================
+6. 使用Processor处理后的数据格式
+================================================================================
+/home/ssd/miniconda3/envs/gr00t_n16/lib/python3.10/site-packages/albumentations/__init__.py:13: UserWarning: A new version of Albumentations is available: 2.0.8 (you have 1.4.18). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.
+  check_for_updates()
+
+创建Processor...
+(注意: 这里只检查数据格式，不加载完整的VLM模型)
+
+统计信息结构:
+  - embodiment: libero_panda
+  - state keys: ['x', 'y', 'z', 'roll', 'pitch', 'yaw', 'gripper']
+  - action keys: ['x', 'y', 'z', 'roll', 'pitch', 'yaw', 'gripper']
+
+处理后的数据将包含以下字段:
+  - vlm_content: 包含text, images, conversation的字典
+  - state: 归一化后的状态张量 (padding到max_state_dim=29)
+  - action: 归一化后的动作张量 (padding到max_action_dim=29, max_horizon=40)
+  - action_mask: 动作掩码
+  - embodiment_id: embodiment编号
+
+原始数据维度:
+  - 状态维度: 8
+  - 动作维度: 7
+  - 动作horizon: 16
+  - 图像视图数: 2
+
+================================================================================
+检查完成!
+================================================================================
